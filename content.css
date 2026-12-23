@@ -1,0 +1,91 @@
+/*
+ * Every rule is gated on attributes that content.js sets on <html>:
+ *   data-yf-on        focus mode is on
+ *   data-yf-home      this page is a feed, so the focus screen replaces it
+ *   data-yf-playlist  the video is playing from a playlist the user opened
+ * With focus mode off, none of these match and YouTube is untouched.
+ */
+
+/* ---------- Feed pages: replaced by the focus screen ---------- */
+html[data-yf-home] ytd-page-manager,
+html[data-yf-home] ytd-masthead #center,
+html[data-yf-home] ytd-mini-guide-renderer,
+html[data-yf-home] tp-yt-app-drawer#guide,
+html[data-yf-home] ytd-masthead #guide-button,
+/* YouTube's grey loading skeleton, shown before the app starts */
+html[data-yf-home] #home-page-skeleton,
+html[data-yf-home] #home-container-skeleton {
+  display: none !important;
+}
+html[data-yf-home] {
+  overflow-y: auto !important;
+}
+
+/* ---------- Watch page: suggestions beside and below the video ---------- */
+html[data-yf-on] ytd-watch-flexy #related,
+html[data-yf-on] ytd-watch-next-secondary-results-renderer,
+html[data-yf-on] ytd-watch-flexy ytd-merch-shelf-renderer,
+html[data-yf-on] #related-skeleton {
+  display: none !important;
+}
+
+/* ---------- Player: end screen, cards, autoplay, fullscreen suggestions ---------- */
+html[data-yf-on] .html5-endscreen,
+html[data-yf-on] .videowall-endscreen,
+html[data-yf-on] .ytp-ce-element,
+html[data-yf-on] .ytp-ce-hide-button-container,
+html[data-yf-on] .ytp-cards-teaser,
+html[data-yf-on] .ytp-cards-button,
+html[data-yf-on] .iv-drawer,
+html[data-yf-on] .ytp-pause-overlay,
+html[data-yf-on] .ytp-fullscreen-grid,
+html[data-yf-on] .ytp-autonav-endscreen-countdown-overlay,
+html[data-yf-on] .ytp-button:has(.ytp-autonav-toggle-button),
+html[data-yf-on]:not([data-yf-playlist]) .ytp-next-button {
+  display: none !important;
+}
+
+/* ---------- Search results: keep results, drop inserted suggestions ---------- */
+html[data-yf-on] ytd-search ytd-shelf-renderer,
+html[data-yf-on] ytd-search ytd-horizontal-card-list-renderer,
+html[data-yf-on] ytd-search grid-shelf-view-model,
+html[data-yf-on] ytd-search ytd-ad-slot-renderer,
+html[data-yf-on] ytd-search ytd-search-pyv-renderer,
+html[data-yf-on] ytd-search yt-lockup-view-model:has(a[href*="start_radio=1"]),
+html[data-yf-on] ytd-search ytd-radio-renderer {
+  display: none !important;
+}
+
+/* ---------- Shorts, anywhere ---------- */
+html[data-yf-on] ytd-reel-shelf-renderer,
+html[data-yf-on] ytd-rich-shelf-renderer[is-shorts],
+html[data-yf-on] ytd-search ytd-video-renderer:has(a#thumbnail[href^="/shorts/"]) {
+  display: none !important;
+}
+
+/* ---------- Sidebar: only Home and your own library ---------- */
+html[data-yf-on] ytd-guide-entry-renderer:not(:has(
+  > a[href="/"],
+  > a[href^="/playlist?"],
+  > a[href="/feed/you"],
+  > a[href="/feed/library"],
+  > a[href="/feed/playlists"],
+  > a[href="/feed/history"]
+)),
+html[data-yf-on] :is(ytd-guide-section-renderer, ytd-guide-collapsible-section-entry-renderer):not(:has(
+  a[href="/"],
+  a[href^="/playlist?"],
+  a[href="/feed/you"],
+  a[href="/feed/library"],
+  a[href="/feed/playlists"],
+  a[href="/feed/history"]
+)),
+html[data-yf-on] ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]),
+html[data-yf-on] ytd-mini-guide-entry-renderer:has(a[href="/feed/subscriptions"]) {
+  display: none !important;
+}
+
+/* ---------- Notification bell (new-upload and suggestion alerts) ---------- */
+html[data-yf-on] ytd-notification-topbar-button-renderer {
+  display: none !important;
+}
